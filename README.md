@@ -1,23 +1,190 @@
-# AccuKnox – Solution Engineer Trainee Assignment
+# AccuKnox – Solution Engineer Trainee Technical Assessment
 
-## Problem Statement 2: DVWA Deployment on Kubernetes
+\<p align="center">
+&#x20; \<strong>Technical Assessment Submission\</strong>\<br>
+&#x20; Kubernetes Security | Runtime Protection | Vulnerability Demonstration
+\</p>
 
-**Candidate:** Syed Umar  
-**Role:** Solution Engineer Trainee  
-**Organization:** AccuKnox  
-**Platform:** Kubernetes (Minikube)
+**Candidate:** Syed Umar
+**Position:** Solution Engineer Trainee
+**Organization:** AccuKnox
+**GitHub:** [TheSyedUmar](https://github.com/TheSyedUmar)
 
 ---
 
 ## 📌 Project Overview
 
-This project demonstrates the deployment of **Damn Vulnerable Web Application (DVWA)** in a local Kubernetes environment using **Minikube**.
+This repository contains my complete submission for the **AccuKnox Solution Engineer Trainee Technical Assessment**, covering both assigned problem statements.
 
-The objective is to deploy a deliberately vulnerable web application inside a Kubernetes cluster and demonstrate three common web application security vulnerabilities.
+The assessment focuses on understanding Kubernetes security, container runtime protection, common cloud-native attack vectors, and practical vulnerability demonstrations using a locally deployed Kubernetes environment.
 
-The deployment provides practical exposure to containerized application management, Kubernetes networking, and web application security testing.
+The submission is divided into two sections:
 
-### Demonstrated Security Vulnerabilities
+- **Problem Statement 1:** Presentation on Kubernetes Security Attack Vectors and a comparison of Falco and KubeArmor.
+- **Problem Statement 2:** Deployment of Damn Vulnerable Web Application (DVWA) on Minikube and demonstration of three common web application vulnerabilities.
+
+---
+
+## 📂 Repository Structure
+
+```text
+accuknox-se-dvwa/
+│
+├── README.md
+│
+├── dvwa-k8s.yaml
+│
+├── 01-sqli.png
+├── 02-cmd-injection.png
+└── 03-xss.png
+```
+
+### File Descriptions
+
+| File                   | Description                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `README.md`            | Complete technical assessment documentation              |
+| `dvwa-k8s.yaml`        | Kubernetes Deployment and Service configuration for DVWA |
+| `01-sqli.png`          | SQL Injection demonstration screenshot                   |
+| `02-cmd-injection.png` | Command Injection demonstration screenshot               |
+| `03-xss.png`           | Reflected XSS demonstration screenshot                   |
+
+---
+
+# Problem Statement 1 – Presentation Topics
+
+**Duration:** 10 Minutes
+**Presentation Format:** Two topics, approximately 5 minutes each.
+
+## Topic 1: Top 5 Kubernetes Security Attack Vectors
+
+Kubernetes provides powerful container orchestration capabilities, but improper configurations and security weaknesses can expose clusters to various attacks.
+
+The following are five major Kubernetes security attack vectors.
+
+### 1. Exposed API Server and Weak RBAC
+
+**Description:** Kubernetes API Server is the central management interface for a cluster. Weak authentication or overly permissive Role-Based Access Control (RBAC) configurations can allow unauthorized users to access sensitive cluster resources.
+
+**Potential Impact:**
+
+- Unauthorized cluster access.
+- Privilege escalation.
+- Deployment of malicious workloads.
+- Exposure of sensitive resources.
+
+**Mitigation:** Enforce strong authentication, least-privilege RBAC policies, and restricted API Server access.
+
+### 2. Container Escapes and Privileged Pods
+
+**Description:** Containers running with root privileges, privileged mode, or excessive Linux capabilities can increase the risk of container breakout and host compromise.
+
+**Potential Impact:**
+
+- Unauthorized host access.
+- Container isolation bypass.
+- Access to sensitive host resources.
+
+**Mitigation:** Avoid privileged containers, use non-root users, and apply appropriate security contexts and Linux capabilities restrictions.
+
+### 3. Misconfigured Secrets and ConfigMaps
+
+**Description:** Improperly managed Kubernetes Secrets and ConfigMaps can expose credentials, API tokens, and other sensitive application information.
+
+**Potential Impact:**
+
+- Credential theft.
+- Unauthorized access to services.
+- Exposure of confidential application data.
+
+**Mitigation:** Apply RBAC restrictions, encryption at rest, secure secret management, and avoid hardcoding credentials in source code.
+
+### 4. Insecure Pod-to-Pod Networking
+
+**Description:** Kubernetes workloads may communicate across the cluster without sufficient network restrictions. This can increase the risk of lateral movement following an initial compromise.
+
+**Potential Impact:**
+
+- Unauthorized internal communication.
+- Lateral movement between workloads.
+- Access to restricted services.
+
+**Mitigation:** Implement Kubernetes NetworkPolicies and follow a zero-trust networking approach.
+
+### 5. Vulnerable and Untrusted Container Images
+
+**Description:** Using outdated, vulnerable, or unverified container images can introduce known security weaknesses and malicious components into Kubernetes workloads.
+
+**Potential Impact:**
+
+- Exploitation of known CVEs.
+- Malware introduction.
+- Compromise of application workloads.
+
+**Mitigation:** Use trusted image registries, scan images for vulnerabilities, maintain updated base images, and enforce image verification policies.
+
+### Summary: Kubernetes Security Attack Vectors
+
+| Attack Vector                    | Primary Security Risk        | Recommended Protection                    |
+| -------------------------------- | ---------------------------- | ----------------------------------------- |
+| Exposed API Server and Weak RBAC | Unauthorized cluster access  | Strong authentication and RBAC            |
+| Container Escapes                | Host compromise              | Container isolation and security contexts |
+| Misconfigured Secrets            | Credential exposure          | Encryption and access restrictions        |
+| Insecure Pod Networking          | Lateral movement             | NetworkPolicies                           |
+| Vulnerable Container Images      | Malware and CVE exploitation | Image scanning and verification           |
+
+---
+
+## Topic 2: Difference Between Falco and KubeArmor
+
+Falco and KubeArmor are cloud-native runtime security solutions that help protect containerized workloads. However, they have different primary responsibilities.
+
+### What is Falco?
+
+**Falco** is an open-source cloud-native runtime security tool designed to detect suspicious activity within containers, Kubernetes workloads, and Linux systems.
+
+It monitors system activity, including system calls, and generates security alerts when predefined rules are triggered.
+
+### What is KubeArmor?
+
+**KubeArmor** is an open-source Kubernetes-native runtime security enforcement system designed to protect containerized workloads through policy-based controls.
+
+It helps restrict unauthorized process execution, file access, and network activity using supported Linux security mechanisms.
+
+### Falco vs. KubeArmor
+
+| Feature         | Falco                             | KubeArmor                             |
+| --------------- | --------------------------------- | ------------------------------------- |
+| Primary Role    | Runtime threat detection          | Runtime security enforcement          |
+| Main Purpose    | Identify suspicious activities    | Restrict unauthorized activities      |
+| Mechanism       | System call monitoring            | Linux security mechanisms             |
+| Technologies    | eBPF, kernel module               | AppArmor, SELinux, BPF-LSM            |
+| Security Action | Generates alerts                  | Enforces security policies            |
+| Focus           | Visibility and detection          | Prevention and protection             |
+| Use Case        | Detect suspicious shell execution | Restrict unauthorized shell execution |
+
+### Can Falco and KubeArmor Work Together?
+
+Yes. Both tools can complement each other in a Kubernetes security architecture.
+
+- **Falco:** Detects suspicious runtime behavior and generates alerts for investigation.
+- **KubeArmor:** Enforces security policies to prevent unauthorized actions within workloads.
+
+Together, they support a defense-in-depth security strategy by combining runtime visibility with policy-based protection.
+
+---
+
+# Problem Statement 2 – Kubernetes Deployment and DVWA Attack Demonstrations
+
+## Project Overview
+
+This section demonstrates the deployment of **Damn Vulnerable Web Application (DVWA)** inside a local Kubernetes cluster using Minikube and Docker Desktop.
+
+DVWA is an intentionally vulnerable web application designed for security education and authorized vulnerability testing.
+
+The objective is to understand how common web application vulnerabilities operate and identify the security controls required to mitigate them.
+
+### Demonstrated Vulnerabilities
 
 1. SQL Injection (SQLi)
 2. Command Injection
@@ -25,67 +192,43 @@ The deployment provides practical exposure to containerized application manageme
 
 ---
 
-## 🛠️ Technologies and Tools
+## 🛠️ Tools and Technologies
 
-| Technology | Purpose                          |
-| ---------- | -------------------------------- |
-| Kubernetes | Container orchestration          |
-| Minikube   | Local Kubernetes cluster         |
-| Docker     | Container runtime                |
-| DVWA       | Vulnerable web application       |
-| kubectl    | Kubernetes cluster management    |
-| KubeArmor  | Runtime security and enforcement |
-
----
-
-## 📂 Repository Structure
-
-```text
-accuknox-dvwa-kubernetes/
-│
-├── dvwa-k8s.yaml
-│
-├── 01-sqli.png
-├── 02-cmd-injection.png
-├── 03-xss.png
-│
-└── README.md
-```
-
-### File Descriptions
-
-| File                   | Description                                       |
-| ---------------------- | ------------------------------------------------- |
-| `dvwa-k8s.yaml`        | Kubernetes Deployment and Service configuration   |
-| `01-sqli.png`          | SQL Injection demonstration screenshot            |
-| `02-cmd-injection.png` | Command Injection demonstration screenshot        |
-| `03-xss.png`           | Reflected XSS demonstration screenshot            |
-| `README.md`            | Project documentation and deployment instructions |
+| Tool / Technology | Version / Purpose                |
+| ----------------- | -------------------------------- |
+| Docker Desktop    | v4.86.0                          |
+| Docker Engine     | v29.7.2                          |
+| Minikube          | v1.37.0                          |
+| Kubernetes        | Local cluster environment        |
+| kubectl           | Kubernetes CLI                   |
+| DVWA              | `vulnerables/web-dvwa:latest`    |
+| PowerShell        | Deployment and command execution |
 
 ---
 
-## 🚀 Deployment and Configuration
+## 🚀 Deployment and Setup
 
 ### Prerequisites
 
-Ensure the following tools are installed:
+Ensure the following tools are installed and configured:
 
 - Docker Desktop
 - Minikube
 - kubectl
+- PowerShell
 - Git
 
-### Step 1: Start Minikube
+### Step 1: Start the Minikube Cluster
 
-Start a local Kubernetes cluster using Docker as the driver.
+Start a local Kubernetes cluster using Docker as the container driver.
 
 ```powershell
 minikube start --driver=docker
 ```
 
-### Step 2: Verify the Kubernetes Cluster
+### Step 2: Verify Cluster Status
 
-Check whether the Kubernetes node is running successfully.
+Check whether the Kubernetes node is running.
 
 ```powershell
 kubectl get nodes
@@ -93,29 +236,31 @@ kubectl get nodes
 
 ### Step 3: Deploy DVWA
 
-Apply the Kubernetes configuration file to create the DVWA Deployment and Service.
+Apply the Kubernetes configuration file.
 
 ```powershell
 kubectl apply -f dvwa-k8s.yaml
 ```
 
-### Step 4: Verify Pod Deployment
+This creates the DVWA Deployment and Service resources.
 
-Check the status of the deployed application.
+### Step 4: Verify Pod Status
+
+Check whether the DVWA container has been deployed successfully.
 
 ```powershell
 kubectl get pods
 ```
 
-Ensure the DVWA pod reaches the `Running` state.
+Wait until the pod reaches the `Running` state.
 
-### Step 5: Verify the Kubernetes Service
+### Step 5: Verify Kubernetes Service
 
 ```powershell
 kubectl get services
 ```
 
-### Step 6: Access DVWA
+### Step 6: Access the DVWA Application
 
 Forward the Kubernetes Service port to the local machine.
 
@@ -123,49 +268,49 @@ Forward the Kubernetes Service port to the local machine.
 kubectl port-forward svc/dvwa-service 8080:80
 ```
 
-Open the following URL in your browser:
+Open the following address in your browser:
 
-**http://localhost:8080**
+[**http://localhost:8080**](http://localhost:8080)
+
+Keep the PowerShell port-forwarding process running while accessing the application.
 
 ---
 
 ## 🔐 DVWA Initial Configuration
 
-After accessing the application, complete the following configuration steps:
+After opening the DVWA application, complete the following steps:
 
-1. Open the DVWA setup page.
-2. Click **Create / Reset Database** to initialize the database.
-3. Navigate to the login page.
-4. Enter the default credentials:
+1. Navigate to the DVWA setup page.
+2. Select **Create / Reset Database**.
+3. Open the login page.
+4. Use the default credentials:
 
-   | Field    | Value      |
-   | -------- | ---------- |
-   | Username | `admin`    |
-   | Password | `password` |
+| Field    | Credentials |
+| -------- | ----------- |
+| Username | `admin`     |
+| Password | `password`  |
 
 5. Navigate to **DVWA Security**.
 6. Set the security level to **Low**.
 7. Save the configuration.
 
-The application is now ready for the vulnerability demonstrations.
+The DVWA environment is now ready for the security demonstrations.
 
 ---
 
-# 🧪 Security Vulnerability Demonstrations
+# 🧪 Attack Surface Demonstrations
 
-The following demonstrations illustrate three common vulnerabilities in web applications.
-
-**Note:** All demonstrations are performed within the locally deployed DVWA environment for educational and security assessment purposes.
+The following demonstrations showcase three common web application security vulnerabilities in the locally deployed DVWA environment.
 
 ## 1. SQL Injection (SQLi)
 
-<text color="secondary" weight="medium" size="xs">DEMONSTRATION 01</text>
+\<sub>Demonstration 01 – Database Security\</sub>
 
-### Overview
+### Description
 
-SQL Injection occurs when an application incorporates untrusted user input directly into SQL queries without proper validation or parameterization.
+SQL Injection is a web application vulnerability that occurs when user-controlled input is incorporated into SQL queries without proper validation or parameterization.
 
-This can allow an attacker to manipulate database queries and access information beyond the intended application functionality.
+An attacker can manipulate database queries to access information that should not be publicly available.
 
 ### Test Payload
 
@@ -175,33 +320,37 @@ This can allow an attacker to manipulate database queries and access information
 
 ### Security Impact
 
-- Can expose sensitive database information.
-- May reveal usernames and password hashes.
-- Can compromise database confidentiality.
-- Can potentially allow unauthorized database operations.
+- Unauthorized database information disclosure.
+- Exposure of usernames and password hashes.
+- Compromise of database confidentiality.
+- Potential manipulation of database operations.
+
+### Root Cause
+
+The vulnerability occurs because user input is incorporated into SQL statements without appropriate parameterized query handling.
 
 ### Recommended Mitigation
 
-- Use parameterized SQL queries.
-- Implement server-side input validation.
+- Implement parameterized SQL queries.
+- Validate user input on the server side.
 - Apply least-privilege database permissions.
-- Avoid exposing database errors to users.
+- Avoid exposing detailed database errors.
 
 ### Demonstration Screenshot
 
-![SQL Injection Demonstration](01-sqli.png)
+
 
 ---
 
 ## 2. Command Injection
 
-<text color="secondary" weight="medium" size="xs">DEMONSTRATION 02</text>
+\<sub>Demonstration 02 – Operating System Security\</sub>
 
-### Overview
+### Description
 
-Command Injection occurs when an application passes untrusted user input to operating system commands without proper validation or sanitization.
+Command Injection occurs when an application passes untrusted user input to operating system commands without appropriate validation or restrictions.
 
-An attacker may manipulate the input to execute additional commands within the application's execution environment.
+This may allow an attacker to execute additional operating system commands within the application's execution environment.
 
 ### Test Payload
 
@@ -211,125 +360,139 @@ An attacker may manipulate the input to execute additional commands within the a
 
 ### Security Impact
 
-- Enables unauthorized operating system command execution.
-- May expose information about the container environment.
-- Can compromise application and container security.
-- May provide opportunities for further exploitation.
+- Unauthorized operating system command execution.
+- Exposure of container runtime information.
+- Potential compromise of the application environment.
+- Increased risk of container-level security violations.
 
-In this demonstration, the commands execute within the DVWA container under its application runtime user, typically `www-data`.
+### Root Cause
+
+The vulnerability results from unsafe handling of user input when executing operating system commands.
 
 ### Recommended Mitigation
 
-- Avoid executing shell commands using untrusted input.
-- Use safe APIs instead of shell execution wherever possible.
-- Validate and restrict user-supplied input.
-- Apply container-level security restrictions.
-- Use runtime security solutions such as **KubeArmor** to enforce policies against unauthorized process execution.
+- Avoid shell execution with untrusted input.
+- Use safe system APIs where possible.
+- Validate and restrict user-controlled parameters.
+- Run containers with minimum privileges.
+- Implement runtime security policies.
+
+**KubeArmor Relevance:** KubeArmor can enforce workload-level security policies to restrict unauthorized process execution and reduce the risk of malicious command execution inside containers.
 
 ### Demonstration Screenshot
 
-![Command Injection Demonstration](02-cmd-injection.png)
+
 
 ---
 
 ## 3. Reflected Cross-Site Scripting (XSS)
 
-<text color="secondary" weight="medium" size="xs">DEMONSTRATION 03</text>
+\<sub>Demonstration 03 – Browser Security\</sub>
 
-### Overview
+### Description
 
-Reflected Cross-Site Scripting occurs when an application accepts user input and returns it in an HTTP response without properly encoding the content.
+Reflected Cross-Site Scripting is a vulnerability that occurs when an application reflects untrusted user input into an HTTP response without proper output encoding.
 
-This may allow injected JavaScript to execute in the browser of a user who interacts with the vulnerable application.
+This may allow injected JavaScript to execute in a user's browser when the vulnerable input is processed.
 
 ### Test Payload
 
 ```html
-<script>
-  alert("XSS Demo - AccuKnox");
-</script>
+<script>alert('XSS Demo - AccuKnox')</script>
 ```
 
 ### Security Impact
 
-- Allows execution of unauthorized JavaScript in the victim's browser.
-- May enable phishing and malicious content injection.
-- Can expose sensitive information accessible to the application.
-- Can potentially compromise user sessions depending on application protections.
+- Unauthorized JavaScript execution in the browser.
+- Potential phishing and malicious content injection.
+- Exposure of information accessible to the affected browser context.
+- Potential session compromise depending on application protections.
+
+### Root Cause
+
+The vulnerability occurs due to insufficient output encoding and improper handling of untrusted input.
 
 ### Recommended Mitigation
 
 - Implement context-aware output encoding.
 - Validate and sanitize untrusted input.
-- Use Content Security Policy (CSP).
+- Apply Content Security Policy (CSP).
 - Avoid inserting untrusted content directly into executable HTML or JavaScript contexts.
 
 ### Demonstration Screenshot
 
-![Reflected XSS Demonstration](03-xss.png)
+
 
 ---
 
-## 🛡️ Kubernetes and Runtime Security Considerations
+## 🛡️ Kubernetes Runtime Security Considerations
 
-Deploying vulnerable applications inside Kubernetes highlights the importance of securing both the application and its container environment.
+The DVWA demonstrations highlight how application-level vulnerabilities can affect containerized workloads.
 
-Runtime security solutions such as **KubeArmor** can help protect workloads through policy-based enforcement.
+In a Kubernetes environment, application security should be supported by container-level and cluster-level protection mechanisms.
 
-### Potential Security Controls
+### Recommended Security Controls
 
-| Security Control     | Purpose                                      |
-| -------------------- | -------------------------------------------- |
-| Process Restrictions | Restrict unauthorized process execution      |
-| Network Policies     | Control communication between workloads      |
-| Least Privilege      | Minimize container permissions               |
-| Runtime Monitoring   | Identify suspicious container activity       |
-| Security Policies    | Enforce workload-level security restrictions |
+| Security Control   | Description                                      |
+| ------------------ | ------------------------------------------------ |
+| KubeArmor          | Enforces runtime security policies for workloads |
+| Falco              | Detects suspicious runtime activity              |
+| RBAC               | Restricts access to Kubernetes resources         |
+| NetworkPolicies    | Controls pod-to-pod network communication        |
+| Image Scanning     | Identifies vulnerabilities in container images   |
+| Security Contexts  | Restricts container privileges and capabilities  |
+| Secrets Management | Protects credentials and sensitive configuration |
 
-These controls help reduce the impact of vulnerabilities within containerized environments.
+These controls support a defense-in-depth approach to securing Kubernetes environments.
 
 ---
 
-## 🧹 Cleanup
+## 🧹 Cleanup and Resource Removal
 
-After completing the demonstrations, remove the deployed Kubernetes resources.
+After completing the demonstrations, remove the Kubernetes resources created for DVWA.
+
+### Delete the Deployment and Service
 
 ```powershell
 kubectl delete -f dvwa-k8s.yaml
 ```
 
-Stop the Minikube cluster:
+### Stop Minikube
 
 ```powershell
 minikube stop
 ```
 
+This stops the local Kubernetes cluster and releases its running resources.
+
 ---
 
-## 📚 Key Learnings
+## 📚 Key Learnings and Outcomes
 
-Through this assignment, I gained practical experience in:
+Through this technical assessment, I explored and gained practical experience in the following areas:
 
+- Understanding common Kubernetes security attack vectors.
+- Comparing runtime security detection and enforcement solutions.
+- Understanding the security capabilities of Falco and KubeArmor.
 - Deploying containerized applications using Kubernetes.
-- Managing Kubernetes Deployments and Services.
-- Configuring local application access using port forwarding.
-- Understanding common web application vulnerabilities.
-- Demonstrating SQL Injection, Command Injection, and Reflected XSS.
-- Identifying security risks associated with vulnerable applications.
-- Exploring container runtime security and Kubernetes workload protection.
-- Understanding the importance of defense-in-depth security.
+- Creating and managing Kubernetes Deployments and Services.
+- Configuring application access using port forwarding.
+- Understanding SQL Injection, Command Injection, and Reflected XSS.
+- Identifying application-level security weaknesses.
+- Exploring container runtime protection and workload security.
+- Understanding the importance of defense-in-depth in cloud-native environments.
 
 ---
 
-## ⚠️ Disclaimer
+## ⚠️ Security Disclaimer
 
-DVWA is intentionally designed to contain security vulnerabilities and is intended for educational and security testing purposes.
+DVWA is intentionally designed with security vulnerabilities for educational and authorized security testing purposes.
 
-This deployment is restricted to a local Minikube environment.
+This project was deployed in a local Minikube environment for technical assessment and learning.
 
-Do not expose this application to public networks or deploy it in production environments.
+The vulnerable application should not be exposed to public networks or deployed in production environments.
 
-All demonstrations were conducted in a controlled environment for learning and assessment purposes.
+All demonstrations are intended strictly for controlled and authorized testing environments.
 
 ---
 
@@ -339,8 +502,8 @@ All demonstrations were conducted in a controlled environment for learning and a
 
 Solution Engineer Trainee – Technical Assessment
 
-GitHub: [TheSyedUmar](https://github.com/TheSyedUmar)
+**GitHub:** [github.com/TheSyedUmar](https://github.com/TheSyedUmar)
 
 ---
 
-**Assignment Submission – AccuKnox**
+\<p align="center">   \<strong>AccuKnox Technical Assessment Submission\</strong>\<br>   Kubernetes Security | Cloud-Native Security | Runtime Protection \</p>
